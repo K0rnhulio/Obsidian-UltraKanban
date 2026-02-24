@@ -9,11 +9,12 @@ You no longer have to open a Kanban card to attach a file to it!
 - Simply grab an image, a note, or an attachment directly from your Obsidian sidebar and **drag and drop it onto any active card on the Kanban board**. 
 - The plugin instantly links the file and renders it beautifully indented underneath the card's Title like a **nested tree file system**, making it completely visible right from the board overview.
 
-### 2. Live Preview / True Edit Toggle Modes
+### 2. Live Preview / True Edit Toggle Modes & Interactive Checkboxes
 Cards are no longer limited to just simple text checkboxes! Clicking on any card opens a massive Card Modal.
 - The Card Modal fully separates the card **Title** from the raw **Content**.
-- **Preview Mode**: By default, the Content window displays fully-rendered Interactive Markdown. Your images load seamlessly, and your `[[internal]]` and external links are 100% clickable directly out of the modal.
+- **Preview Mode**: By default, the Content window displays fully-rendered Interactive Markdown. Your images load seamlessly, and your `[[internal]]` and external links are 100% clickable directly out of the modal. **Checkboxes** are fully interactive natively inside the preview without needing to drop to edit mode!
 - **Click-to-Edit**: Click anywhere on the text in Preview Mode to instantly swap the window into raw text Edit Mode. Your cursor will automatically focus so you can begin typing immediately.
+- **Auto-Continue Lists**: While in Edit mode, typing a list like `- [ ] Task`, `- bullet`, or `1. numbering` and hitting Enter will intelligently and automatically extend your list onto the next line.
 - Inside Edit Mode you can drag-and-drop or paste attachments, and they are automatically uploaded to your Obsidian vault!
 
 ### 3. Native Card Coloring
