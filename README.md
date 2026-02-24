@@ -1,18 +1,39 @@
-# Obsidian Kanban Plugin
+# Obsidian UltraKanban
 
-**The Kanban plugin is looking for new maintainers.** Interested? [Read more here.](https://github.com/mgmeyers/obsidian-kanban/blob/main/MAINTAINERS.md)
+**Obsidian UltraKanban** is a highly customized and heavily enhanced fork of the original [Obsidian Kanban plugin by mgmeyers](https://github.com/mgmeyers/obsidian-kanban), adding critical quality-of-life features required for seamless markdown organization, file attachment management, and beautiful board aesthetics.
+
+## 🔥 Ultra Features Added
+
+### 1. Board-Level Drag and Drop (Tree View)
+You no longer have to open a Kanban card to attach a file to it! 
+- Simply grab an image, a note, or an attachment directly from your Obsidian sidebar and **drag and drop it onto any active card on the Kanban board**. 
+- The plugin instantly links the file and renders it beautifully indented underneath the card's Title like a **nested tree file system**, making it completely visible right from the board overview.
+
+### 2. Live Preview / True Edit Toggle Modes
+Cards are no longer limited to just simple text checkboxes! Clicking on any card opens a massive Card Modal.
+- The Card Modal fully separates the card **Title** from the raw **Content**.
+- **Preview Mode**: By default, the Content window displays fully-rendered Interactive Markdown. Your images load seamlessly, and your `[[internal]]` and external links are 100% clickable directly out of the modal.
+- **Click-to-Edit**: Click anywhere on the text in Preview Mode to instantly swap the window into raw text Edit Mode. Your cursor will automatically focus so you can begin typing immediately.
+- Inside Edit Mode you can drag-and-drop or paste attachments, and they are automatically uploaded to your Obsidian vault!
+
+### 3. Native Card Coloring
+Add extreme visual clarity to your workflow by coloring Kanban cards instantly from the board.
+- Right-click or hit the 3-dots icon on any card on the board.
+- Select **"Card Color"** and instantly flag the card with Red, Orange, Yellow, Green, Blue, Purple, or Pink.
+- Colors are exquisitely styled to conform safely to both Light Mode and Dark Mode Obsidian.
+
+## 📦 Installation
+*Note: Since this is a custom fork, it is not distributed via the native Obsidian Community Plugins browser.*
+
+1. Download this repository.
+2. Inside your Obsidian Vault, navigate to `.obsidian/plugins/obsidian-kanban`. (If it doesn't exist, create it).
+3. Copy the `main.js`, `styles.css`, and `manifest.json` files from this repo into that folder.
+4. Open Obsidian -> Settings -> Community Plugins.
+5. Reload your plugins and enable **Kanban**.
+
+## 📖 Original Documentation
+
+For standard Kanban capabilities (date parsing, lane dragging, board creation), find the original plugin documentation here: [Obsidian Kanban Plugin Documentation](https://publish.obsidian.md/kanban/)
 
 ---
-
-Create markdown-backed Kanban boards in [Obsidian](https://obsidian.md/)
-
-- [Bugs, Issues, & Feature Requests](https://github.com/mgmeyers/obsidian-kanban/issues)
-- [Development Roadmap](https://github.com/mgmeyers/obsidian-kanban/projects/1)
-
-![Screen Shot 2021-09-16 at 12.58.22 PM.png](https://github.com/mgmeyers/obsidian-kanban/blob/main/docs/Assets/Screen%20Shot%202021-09-16%20at%2012.58.22%20PM.png)
-
-![Screen Shot 2021-09-16 at 1.10.38 PM.png](https://github.com/mgmeyers/obsidian-kanban/blob/main/docs/Assets/Screen%20Shot%202021-09-16%20at%201.10.38%20PM.png)
-
-## Documentation
-
-Find the plugin documentation here: [Obsidian Kanban Plugin Documentation](https://publish.obsidian.md/kanban/)
+*Fork heavily customized for speed, drag-and-drop workflow, and aesthetics.*
