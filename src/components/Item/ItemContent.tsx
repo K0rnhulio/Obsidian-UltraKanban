@@ -1,4 +1,5 @@
 import { EditorView } from '@codemirror/view';
+import { Notice } from 'obsidian';
 import { memo } from 'preact/compat';
 import {
   Dispatch,
@@ -30,6 +31,7 @@ import {
   constructMenuTimePickerOnChange,
   constructTimePicker,
 } from './helpers';
+import { CardModal } from './CardModal';
 
 export function useDatePickers(item: Item, explicitPath?: Path) {
   const { stateManager, boardModifiers } = useContext(KanbanContext);
@@ -217,15 +219,26 @@ export const ItemContent = memo(function ItemContent({
 
   const onWrapperClick = useCallback(
     (e: MouseEvent) => {
+      // Don't trigger modal popup if clicking on a link or checkbox
+      if (
+        e.targetNode.instanceOf(HTMLAnchorElement) ||
+        (e.targetNode.instanceOf(HTMLElement) && e.targetNode.hasClass('task-list-item-checkbox'))
+      ) {
+        return;
+      }
+
       if (e.targetNode.instanceOf(HTMLElement)) {
         if (e.targetNode.hasClass(c('item-metadata-date'))) {
           onEditDate(e);
         } else if (e.targetNode.hasClass(c('item-metadata-time'))) {
           onEditTime(e);
+        } else if (!isEditing(editState)) {
+          // If clicking generic space in the wrapper (and not editing), popup CardModal
+          new CardModal(stateManager, item, boardModifiers, path).open();
         }
       }
     },
-    [onEditDate, onEditTime]
+    [onEditDate, onEditTime, isEditing, editState, stateManager, item, boardModifiers, path]
   );
 
   const onSubmit = useCallback(() => setEditState(EditingState.complete), []);
@@ -274,13 +287,73 @@ export const ItemContent = memo(function ItemContent({
     );
   }
 
+  // Parse displayTitle to separate Title and Content
+  let displayTitle = item.data.title;
+  displayTitle = displayTitle.replace(/<!--.*?-->/gs, '').trim();
+
+  let titlePart = displayTitle;
+  let contentPart = '';
+  const firstNewlineIndex = displayTitle.indexOf('\n');
+  
+  if (firstNewlineIndex !== -1) {
+    titlePart = displayTitle.substring(0, firstNewlineIndex).trim();
+    contentPart = displayTitle.substring(firstNewlineIndex + 1).trim();
+  }
+
+  // Handle Drag and Drop for the item content
+  const onDragOver = useCallback((e: DragEvent) => {
+    e.preventDefault();
+  }, []);
+
+  const onDrop = useCallback(
+    async (e: DragEvent) => {
+      e.preventDefault();
+      const files = e.dataTransfer?.files;
+      
+      let newLinks = '';
+      if (files && files.length > 0) {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          try {
+            const arrayBuffer = await file.arrayBuffer();
+            const activeFile = stateManager.app.workspace.getActiveFile();
+            const attachmentPath = await stateManager.app.fileManager.getAvailablePathForAttachment(file.name, activeFile ? activeFile.path : '');
+            
+            await stateManager.app.vault.createBinary(attachmentPath, arrayBuffer);
+            newLinks += `- ![[${attachmentPath}]]\n`;
+            new Notice(`Added ${file.name}`);
+          } catch (err) {
+            console.error('Error adding file', err);
+            new Notice(`Failed to add file: ${err.message}`);
+          }
+        }
+      }
+
+      if (newLinks) {
+        // Append the new links to the existing raw content seamlessly
+        const updatedRaw = item.data.titleRaw.trim() + '\n' + newLinks;
+        boardModifiers.updateItem(path, stateManager.updateItemContent(item, updatedRaw));
+      }
+    },
+    [item, boardModifiers, path, stateManager]
+  );
+  
+  // Create HTML wrapper containing both Title and formatted Content
+  const markdownToRender = contentPart ? `${titlePart}\n\n${contentPart}` : titlePart;
+
   return (
-    <div onClick={onWrapperClick} className={c('item-title')}>
+    <div 
+      onClick={onWrapperClick} 
+      onDragOver={onDragOver}
+      onDrop={onDrop}
+      className={c('item-title')} 
+      style={{ cursor: 'pointer' }}
+    >
       {isStatic ? (
         <MarkdownClonedPreviewRenderer
           entityId={item.id}
           className={c('item-markdown')}
-          markdownString={item.data.title}
+          markdownString={markdownToRender}
           searchQuery={searchQuery}
           onPointerUp={onCheckboxContainerClick}
         />
@@ -288,7 +361,7 @@ export const ItemContent = memo(function ItemContent({
         <MarkdownRenderer
           entityId={item.id}
           className={c('item-markdown')}
-          markdownString={item.data.title}
+          markdownString={markdownToRender}
           searchQuery={searchQuery}
           onPointerUp={onCheckboxContainerClick}
         />

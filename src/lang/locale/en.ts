@@ -236,6 +236,18 @@ const en = {
   'Move to top': 'Move to top',
   'Move to bottom': 'Move to bottom',
   'Move to list': 'Move to list',
+  
+  // New features
+  'Open card': 'Open card',
+  'Card color': 'Card color',
+  None: 'None',
+  Red: 'Red',
+  Orange: 'Orange',
+  Yellow: 'Yellow',
+  Green: 'Green',
+  Blue: 'Blue',
+  Purple: 'Purple',
+  Pink: 'Pink',
 
   // components/Lane/LaneForm.tsx
   'Enter list title...': 'Enter list title...',

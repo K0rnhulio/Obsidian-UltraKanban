@@ -299,6 +299,11 @@ export function getItemClassModifiers(item: Item) {
     classModifiers.push(`has-tag-${tag.slice(1)}`);
   }
 
+  const colorMatch = item?.data?.titleRaw?.match(/<!--(?:kanban|board):color:([a-zA-Z0-9-]+)-->/);
+  if (colorMatch) {
+    classModifiers.push(`kanban-card-color-${colorMatch[1]}`);
+  }
+
   return classModifiers;
 }
 

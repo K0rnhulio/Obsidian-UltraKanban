@@ -9,6 +9,7 @@ import { t } from 'src/lang/helpers';
 import { BoardModifiers } from '../../helpers/boardModifiers';
 import { applyTemplate, escapeRegExpStr, generateInstanceId } from '../helpers';
 import { EditState, Item } from '../types';
+import { CardModal } from './CardModal';
 import {
   constructDatePicker,
   constructMenuDatePickerOnChange,
@@ -48,6 +49,14 @@ export function useItemMenu({
         i.setIcon('lucide-edit')
           .setTitle(t('Edit card'))
           .onClick(() => setEditState(coordinates));
+      });
+
+      menu.addItem((i) => {
+        i.setIcon('lucide-maximize')
+          .setTitle(t('Open card'))
+          .onClick(() => {
+            new CardModal(stateManager, item, boardModifiers, path).open();
+          });
       });
 
       menu
@@ -121,6 +130,40 @@ export function useItemMenu({
                 );
               }
             });
+        })
+        .addItem((i) => {
+          const submenu = (i as any)
+            .setTitle(t('Card color'))
+            .setIcon('lucide-palette')
+            .setSubmenu();
+
+          const colors = [
+            { name: 'none', label: 'None' },
+            { name: 'red', label: 'Red' },
+            { name: 'orange', label: 'Orange' },
+            { name: 'yellow', label: 'Yellow' },
+            { name: 'green', label: 'Green' },
+            { name: 'blue', label: 'Blue' },
+            { name: 'purple', label: 'Purple' },
+            { name: 'pink', label: 'Pink' },
+          ];
+
+          colors.forEach((color) => {
+            submenu.addItem((subItem: any) => {
+              subItem
+                .setTitle(t(color.label))
+                .onClick(() => {
+                  const colorRegEx = /<!--(?:kanban|board):color:[a-zA-Z0-9-]+-->/g;
+                  let newTitleRaw = item.data.titleRaw.replace(colorRegEx, '').trim();
+
+                  if (color.name !== 'none') {
+                    newTitleRaw = `${newTitleRaw} <!--kanban:color:${color.name}-->`;
+                  }
+
+                  boardModifiers.updateItem(path, stateManager.updateItemContent(item, newTitleRaw));
+                });
+            });
+          });
         })
         .addSeparator();
 

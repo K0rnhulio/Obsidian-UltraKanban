@@ -11,6 +11,18 @@
   }
 }
 
+.kanban-card-modal-container {
+  pointer-events: none;
+
+  .modal-bg {
+    opacity: 0.1 !important;
+  }
+
+  .modal {
+    pointer-events: auto;
+  }
+}
+
 .kanban-plugin {
   --lane-width: 272px;
 }
@@ -695,7 +707,110 @@ button.kanban-plugin__new-item-button {
     outline: 1px solid var(--background-modifier-border-focus);
     border-color: var(--background-modifier-border-focus);
   }
+
+  &.kanban-card-color-red {
+    border-color: hsla(0, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(0, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-orange {
+    border-color: hsla(30, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(30, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-yellow {
+    border-color: hsla(60, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(60, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-green {
+    border-color: hsla(120, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(120, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-blue {
+    border-color: hsla(240, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(240, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-purple {
+    border-color: hsla(280, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(280, 100%, 50%, 0.1);
+    }
+  }
+  &.kanban-card-color-pink {
+    border-color: hsla(320, 100%, 50%, 0.4);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(320, 100%, 50%, 0.1);
+    }
+  }
 }
+
+.theme-dark .kanban-plugin__item {
+  &.kanban-card-color-red {
+    border-color: hsla(0, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(0, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-orange {
+    border-color: hsla(30, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(30, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-yellow {
+    border-color: hsla(60, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(60, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-green {
+    border-color: hsla(120, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(120, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-blue {
+    border-color: hsla(240, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(240, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-purple {
+    border-color: hsla(280, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(280, 100%, 60%, 0.2);
+    }
+  }
+  &.kanban-card-color-pink {
+    border-color: hsla(320, 100%, 60%, 0.5);
+    .kanban-plugin__item-content-wrapper,
+    .kanban-plugin__item-title-wrapper {
+      background-color: hsla(320, 100%, 60%, 0.2);
+    }
+  }
+}
+
 
 .kanban-plugin__item-content-wrapper {
   background: var(--background-primary);
@@ -1780,5 +1895,47 @@ body:not(.native-scrollbars) .kanban-plugin__scroll-container::-webkit-scrollbar
 .kanban-plugin__meta-value {
   .kanban-plugin__date:hover {
     background-color: var(--date-background-color, rgba(var(--mono-rgb-100), 0.05));
+  }
+}
+
+/* Tree View / Sub-card Styling */
+.kanban-plugin__item-markdown {
+  ul {
+    padding-left: 12px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+
+    li {
+      background-color: var(--background-primary);
+      border: 1px solid var(--background-modifier-border);
+      border-radius: 6px;
+      padding: 6px 26px 6px 8px;
+      margin-top: 6px;
+      position: relative;
+      list-style-type: none;
+
+      &::after {
+        content: "⋮";
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-faint);
+        font-weight: bold;
+        pointer-events: none;
+      }
+
+      &.task-list-item {
+        input[type="checkbox"] {
+          margin-top: 2px;
+          margin-right: 8px;
+        }
+      }
+      
+      p {
+        margin: 0;
+        display: inline-block;
+      }
+    }
   }
 }
